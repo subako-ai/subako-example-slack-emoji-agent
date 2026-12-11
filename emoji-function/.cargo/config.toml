@@ -1,0 +1,8 @@
+[target.wasm32-wasip1]
+# SIMD makes the model about twice as fast; Subako runs WebAssembly 2.0,
+# which has it.
+rustflags = ["-C", "target-feature=+simd128"]
+# `cargo test --target wasm32-wasip1` runs the tests in wasmtime too, with the
+# model at /package, where Subako mounts it, the test images at /tests, and
+# target/ as the guest's /volume/tmp.
+runner = "wasmtime run --dir assets::/package --dir tests::/tests --dir target::/volume/tmp"
